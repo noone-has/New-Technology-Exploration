@@ -1,0 +1,4 @@
+License: CC0
+Source: https://opengameart.org/content/mechanized-magic-ultimate-ui-pack
+
+Edited to remove border image

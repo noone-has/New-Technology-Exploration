@@ -36,6 +36,9 @@
 
 # Visual Studio cache directory
 .vs/
+.vscode/
+*.slnx
+*.sln
 
 # Gradle cache directory
 .gradle/
