@@ -12,7 +12,7 @@ public enum LogLevel
 
 public static class Logger
 {
-    public static LogLevel loggingLevel = LogLevel.Info;
+    public static LogLevel loggingLevel = LogLevel.Debug;
     public static Dictionary<LogLevel, Color> loggingColors = new Dictionary<LogLevel, Color>
     {
         {LogLevel.Error, new Color(0.8627452f, 0.1921569f, 0.1960784f)}, //softRed
@@ -25,7 +25,7 @@ public static class Logger
     {
         if(lvl <= loggingLevel)
         {
-            string completeMsg = $"From: {sender}\n<color=#{ColorUtility.ToHtmlStringRGB(loggingColors[lvl])}>[{lvl.ToString().ToUpper()}] {msg}</color>";
+            string completeMsg = $"<color=#{ColorUtility.ToHtmlStringRGB(loggingColors[lvl])}>[{lvl.ToString().ToUpper()}] {msg}</color>\nFrom: {sender}";
             if(lvl == LogLevel.Error)
                 Debug.LogError(completeMsg);
             else if(lvl == LogLevel.Warning)
