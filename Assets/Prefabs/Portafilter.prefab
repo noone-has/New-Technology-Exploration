@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5019346591694322616}
+  - component: {fileID: 7121301348343864880}
   - component: {fileID: 4611104451966204072}
   - component: {fileID: 5730359459344125015}
   - component: {fileID: 1977139812224116337}
@@ -37,6 +38,18 @@ Transform:
   - {fileID: 8355285002969073842}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7121301348343864880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 733744982080292470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a079011fe4e6284d953d0ba9aca3a8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Portafilter
 --- !u!114 &4611104451966204072
 MonoBehaviour:
   m_ObjectHideFlags: 0

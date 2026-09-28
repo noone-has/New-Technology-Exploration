@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoffeeType
   size: 2
   duration: 2
+  groundness: 0.131
