@@ -1,18 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Progressor))]
 public class CoffeeBrewer : MonoBehaviour
 {
-    [SerializeField] private float _speed = 0.05f;
+    [SerializeField] private float _targetExtractionTime = 25f;
 
     private bool _hasCup = false;
     private bool _hasPortafilter = false;
-    private Progressor _progressor;
+
+    private bool _isBrewing;
+    private float _extractionStartTime;
 
     void Start()
     {
-        _progressor = GetComponent<Progressor>();
+
     }
 
     public void SetHasCup(bool enable)
@@ -25,12 +26,24 @@ public class CoffeeBrewer : MonoBehaviour
         _hasPortafilter = enable;
     }
 
-    public void StartMaking()
+    public void StartBrewing()
     {
         if (_hasCup && _hasPortafilter)
         {
             Logger.LogInfo("Brewing...", transform);
-            _progressor.StartProgress(1/_speed);
+            _isBrewing = true;
+            _extractionStartTime = Time.time;
+        }
+    }
+
+    public void StopBrewing()
+    {
+        if (_isBrewing)
+        {
+            _isBrewing = false;
+            float extractionTime = Time.time - _extractionStartTime;
+            float deviationFromTarget = Mathf.Abs(_targetExtractionTime-extractionTime);
+            Logger.LogInfo($"Deviation from target extraction time({_targetExtractionTime}): {deviationFromTarget}", transform);
         }
     }
 }
