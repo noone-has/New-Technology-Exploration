@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CoffeeBrewer : MonoBehaviour
 {
     [SerializeField] private float _targetExtractionTime = 25f;
+    [SerializeField] private TMP_Text _scoreText;
 
     private bool _hasCup = false;
     private bool _hasPortafilter = false;
@@ -43,7 +45,9 @@ public class CoffeeBrewer : MonoBehaviour
             _isBrewing = false;
             float extractionTime = Time.time - _extractionStartTime;
             float deviationFromTarget = Mathf.Abs(_targetExtractionTime-extractionTime);
-            Logger.LogInfo($"Deviation from target extraction time({_targetExtractionTime}): {deviationFromTarget}", transform);
+            
+            _scoreText.text = $"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s";
+            Logger.LogInfo(_scoreText.text, transform);
         }
     }
 }

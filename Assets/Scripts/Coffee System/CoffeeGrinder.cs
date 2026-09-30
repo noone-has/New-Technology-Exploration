@@ -1,5 +1,6 @@
 
 using System.Collections.Generic;
+using TMPro;
 using Unity.VRTemplate;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ public class CoffeeGrinder : MonoBehaviour
     [SerializeField] private GrindType _targetGrindType;
     [SerializeField] private RectTransform _targetIndicator;
     [SerializeField] private Slider _groundnessDisplay;
+    [SerializeField] private TMP_Text _scoreText;
     
     [Tooltip("The object that will be spawned once we are done grinding")]
     [SerializeField] private GameObject _groundCoffeePrefab;
@@ -18,6 +20,7 @@ public class CoffeeGrinder : MonoBehaviour
     [SerializeField] private List<GrindType> _grindTypes;
 
     private float _currentGroundness = 0f;
+    private float _lastHandleValue;
 
     void Start()
     {
@@ -36,6 +39,8 @@ public class CoffeeGrinder : MonoBehaviour
         Vector3 targetPosition = _targetIndicator.localPosition;
         targetPosition.x = 100*_targetGrindType.groundness-50; //magic numbers, todo make this less fragile.
         _targetIndicator.localPosition = targetPosition;
+
+        _lastHandleValue = _grindHandle.value;
     }
 
     public void SetGrindType(GrindType grindType)
@@ -45,16 +50,18 @@ public class CoffeeGrinder : MonoBehaviour
 
     private void UpdateCurrentGroundness(float newValue)
     {
-        float delta = newValue-_currentGroundness;
-        print(delta);
+        float delta = newValue-_lastHandleValue;
 
         //don't un-grind the beans
         if(delta < 0f)
         {
+            _lastHandleValue = newValue;
             return;
         }
 
         _currentGroundness = Mathf.Clamp01(_currentGroundness+delta);
+
+        _lastHandleValue = newValue;
 
         if(_groundnessDisplay != null)
             _groundnessDisplay.value = _currentGroundness;
@@ -81,7 +88,7 @@ public class CoffeeGrinder : MonoBehaviour
         return quality;
     }
 
-    public void SpawnPortafilter()
+    public void EndGrind()
     {
         Vector3 spawnLocation = transform.position;
         spawnLocation -= transform.forward * 0.25f;
@@ -89,6 +96,8 @@ public class CoffeeGrinder : MonoBehaviour
 
         float quality = GetQuality();
         portafilter.GetComponent<Portafilter>().groundBeans = new GroundBeans(quality);
-        Logger.LogInfo($"Bean Quality: {quality}, target was {_targetGrindType.name} ({_targetGrindType.groundness})", transform);
+        _scoreText.text = $"Bean Quality: {quality}.\nTarget was {_targetGrindType.groundness} and you got {_currentGroundness}.";
+        
+        Logger.LogInfo(_scoreText.text, transform);
     }
 }
