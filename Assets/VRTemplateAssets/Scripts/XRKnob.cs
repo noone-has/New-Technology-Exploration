@@ -123,6 +123,10 @@ namespace Unity.VRTemplate
         float m_TwistSensitivity = 1.5f;
 
         [SerializeField]
+        [Tooltip("Whether to take into account hand/controller rotation.")]
+        bool m_useControllerRotation;
+
+        [SerializeField]
         [Tooltip("Events to trigger when the knob is rotated")]
         ValueChangeEvent m_OnValueChange = new ValueChangeEvent();
 
@@ -330,7 +334,11 @@ namespace Unity.VRTemplate
                 m_ForwardVectorAngles.SetTargetFromVector(localForward);
 
             // Apply offset to base knob rotation to get new knob rotation
-            var knobRotation = m_BaseKnobRotation - ((m_UpVectorAngles.totalOffset + m_ForwardVectorAngles.totalOffset) * m_TwistSensitivity) - m_PositionAngles.totalOffset;
+            float knobRotation = 0f;
+            if (m_useControllerRotation)
+                knobRotation = m_BaseKnobRotation - ((m_UpVectorAngles.totalOffset + m_ForwardVectorAngles.totalOffset) * m_TwistSensitivity) - m_PositionAngles.totalOffset;
+            else
+                knobRotation = m_BaseKnobRotation - m_PositionAngles.totalOffset;
 
             // Clamp to range
             if (m_ClampedMotion)

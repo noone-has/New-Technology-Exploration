@@ -125,7 +125,7 @@ GameObject:
   - component: {fileID: 565440522377649813}
   - component: {fileID: 5744306446801162215}
   m_Layer: 0
-  m_Name: Coffee Cup
+  m_Name: Coffee Cup old
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
