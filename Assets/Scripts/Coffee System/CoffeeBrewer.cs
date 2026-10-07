@@ -11,7 +11,9 @@ public class CoffeeBrewer : MonoBehaviour
     [SerializeField] private float _targetExtractionTime = 25f;
     [SerializeField] private TMP_Text _scoreText;
 
-    private bool _hasCup = false;
+    [Tooltip("Deviation in extraction time (s) that maximum strenght/weakness to be applied to the Score.")]
+    [SerializeField] private float _maxDeviation = 7.5f;
+
     private bool _hasPortafilter = false;
 
     private bool _isBrewing;
@@ -30,6 +32,7 @@ public class CoffeeBrewer : MonoBehaviour
         }
 
         _cupSocket.selectEntered.AddListener(OnCupPlaced);
+        _cupSocket.selectExited.AddListener(OnCupRemoved);
     }
 
     void Update()
@@ -37,8 +40,7 @@ public class CoffeeBrewer : MonoBehaviour
         if (_isBrewing && _cupInteractable != null)
         {
             Liquid liquid = _cupInteractable.GetComponent<Liquid>();
-            liquid.currentFill += 0.1f*Time.deltaTime;
-            print(liquid.currentFill);
+            liquid.currentFill += 1/_targetExtractionTime*Time.deltaTime;
         }
     }
 
@@ -49,9 +51,13 @@ public class CoffeeBrewer : MonoBehaviour
 
     private void OnCupPlaced(SelectEnterEventArgs args)
     {
-        print(args.interactableObject);
         _cupInteractable = args.interactableObject.transform.GetComponent<XRGrabInteractable>();
-        print(_cupInteractable);
+    }
+
+    private void OnCupRemoved(SelectExitEventArgs args)
+    {
+        _cupInteractable = null;
+        StopBrewing();
     }
 
     public void StartBrewing()
@@ -70,10 +76,13 @@ public class CoffeeBrewer : MonoBehaviour
         {
             _isBrewing = false;
             float extractionTime = Time.time - _extractionStartTime;
-            float deviationFromTarget = _targetExtractionTime-extractionTime;
+            float deviationFromTarget = extractionTime - _targetExtractionTime;
             
             _scoreText.text = $"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s";
             Logger.LogInfo(_scoreText.text, transform);
+
+            float scoreAdjustValue = Mathf.InverseLerp(-_maxDeviation, _maxDeviation, deviationFromTarget) * 2 - 1;
+            Score.instance.AdjustScoreValue(scoreAdjustValue);
         }
     }
 }

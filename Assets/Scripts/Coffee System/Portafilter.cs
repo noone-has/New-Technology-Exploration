@@ -1,5 +1,8 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+/*
 public struct GroundBeans
 {
     public readonly float quality;
@@ -10,19 +13,63 @@ public struct GroundBeans
         this.quality = quality;
         this.tamps = 0;
     }
-}
+}*/
 
+[RequireComponent(typeof(XRGrabInteractable))]
 public class Portafilter : MonoBehaviour
 {
-    public GroundBeans groundBeans;
     [SerializeField] private string _tamperTag = "Tamper";
+    [SerializeField] private InteractionLayerMask _espressoMachineInteractionLayerMask;
+    [SerializeField] private GameObject _coffeeObject;
+    [SerializeField] private float _tampedScale = 0.7f;
 
-    void OnCollisionEnter(Collision collision)
+    private XRGrabInteractable _grabInteractable;
+
+    private float _filledValue = 0f;
+
+    void Start()
     {
-        if(collision.gameObject.tag == _tamperTag)
+        UpdateCoffeeScale();
+
+        _grabInteractable = GetComponent<XRGrabInteractable>();
+    }
+
+    /// <summary>
+    /// OnTriggerEnter is called when the Collider other enters the trigger.
+    /// </summary>
+    /// <param name="other">The other Collider involved in this collision.</param>
+    void OnTriggerEnter(Collider other)
+    {
+        if(other.transform.tag == _tamperTag && _filledValue > _tampedScale)
         {
-            groundBeans.tamps++;
-            print(groundBeans.tamps);
+            SetFilledValue(_tampedScale);
+            EnableEspressoInteraction();
         }
+    }
+
+    public void SetFilledValue(float filledValue)
+    {
+        _filledValue = filledValue;
+        UpdateCoffeeScale();
+    }
+
+    void UpdateCoffeeScale()
+    {
+        Vector3 currentScale = _coffeeObject.transform.localScale;
+        currentScale.z = _filledValue * 100;
+        _coffeeObject.transform.localScale = currentScale;
+        if(_filledValue <= 0.01f)
+        {
+            _coffeeObject.SetActive(false);
+        }
+        else
+        {
+            _coffeeObject.SetActive(true);
+        }
+    }
+
+    public void EnableEspressoInteraction()
+    {
+        _grabInteractable.interactionLayers = _espressoMachineInteractionLayerMask;
     }
 }
