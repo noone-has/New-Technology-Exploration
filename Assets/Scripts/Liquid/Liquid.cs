@@ -18,6 +18,13 @@ public class Liquid : MonoBehaviour
         set { _currentFill = value; }
     }
 
+    [SerializeField] private Color _liquidColor;
+    public Color liquidColor
+    {
+        get { return _liquidColor; }
+        set { _liquidColor = value; }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,6 +40,7 @@ public class Liquid : MonoBehaviour
         float shaderFillValue = _currentFill*2-1;
         //shadergraph variables are referenced with a _ prefix thats just how it is.
         _liquidRenderer.material.SetFloat("_Fill", shaderFillValue);
+        _liquidRenderer.material.SetColor("_SideColor", _liquidColor);
     }
 
     private void Spill()

@@ -144,6 +144,7 @@ MonoBehaviour:
   _spillBuffer: 1
   _liquidRenderer: {fileID: 7886344791463474554}
   _zeroSnapValue: 0.12
+  _liquidColor: {r: 0.3301887, g: 0.16259876, b: 0, a: 0}
 --- !u!54 &1266753876892533269
 Rigidbody:
   m_ObjectHideFlags: 0
