@@ -8,7 +8,7 @@ public class Score : MonoBehaviour
     private float _score;
     public float ScoreValue => _score;
 
-    private int _stationsAmount = 2;
+    [SerializeField] private int _stationsAmount = 2;
 
     void Start()
     {

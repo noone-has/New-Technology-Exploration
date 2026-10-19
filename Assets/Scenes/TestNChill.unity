@@ -406,7 +406,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 952216410}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4edd5ad2ab3bcb24ba66f0f4a10c0a15, type: 3}
       propertyPath: m_LocalScale.x
@@ -556,6 +556,34 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1007646811}
   m_SourcePrefab: {fileID: 100100000, guid: 3cd65d8191b008b46bbe48feccaabf01, type: 3}
+--- !u!1 &804510648 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7797930253661136458, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
+  m_PrefabInstance: {fileID: 1403714710}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &804510653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804510648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6df71824f341bc4897680bb8beb4090, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals.XRInteractorReticleVisual
+  m_MaxRaycastDistance: 10
+  m_ReticlePrefab: {fileID: 5844911515715071397, guid: 018cd6298fd6fdc4e9858d41411a0226, type: 3}
+  m_PrefabScalingFactor: 10
+  m_UndoDistanceScaling: 1
+  m_AlignPrefabWithSurfaceNormal: 1
+  m_EndpointSmoothingTime: 0.02
+  m_DrawWhileSelecting: 0
+  m_DrawOnNoHit: 0
+  m_RaycastMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &833387534
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,65 +725,9 @@ Transform:
   - {fileID: 411095237}
   - {fileID: 2100066781}
   - {fileID: 10351133}
+  - {fileID: 1965339987}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &952815076
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.86
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.0000002593487
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.71
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
-      propertyPath: m_Name
-      value: espresso machine1.2
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0440f7e9c796bec4aa8b9cb0edb33a27, type: 3}
 --- !u!1 &1007646807 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3cd65d8191b008b46bbe48feccaabf01, type: 3}
@@ -800,7 +772,6 @@ GameObject:
   - component: {fileID: 1131368918}
   - component: {fileID: 1131368917}
   - component: {fileID: 1131368916}
-  - component: {fileID: 1131368915}
   - component: {fileID: 1131368914}
   m_Layer: 0
   m_Name: gazeinteractable
@@ -821,22 +792,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5c5f715a41c45d4e996c1972d98a2c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!114 &1131368915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1131368913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
-  m_InteractionManager: {fileID: 0}
+  m_InteractionManager: {fileID: 418656016}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -847,7 +806,7 @@ MonoBehaviour:
   m_GazeTimeToSelect: 0.5
   m_OverrideTimeToAutoDeselectGaze: 0
   m_TimeToAutoDeselectGaze: 3
-  m_AllowGazeAssistance: 0
+  m_AllowGazeAssistance: 1
   m_FirstHoverEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -886,19 +845,7 @@ MonoBehaviour:
       m_Calls: []
   m_Activated:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1131368914}
-        m_TargetAssemblyTypeName: XRGazeInteractable, Assembly-CSharp
-        m_MethodName: Activate
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   m_Deactivated:
     m_PersistentCalls:
       m_Calls: []
@@ -1198,6 +1145,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1997383736927874110, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
+      propertyPath: m_InteractionManager
+      value: 
+      objectReference: {fileID: 418656016}
+    - target: {fileID: 1997383736927874110, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
+      propertyPath: m_MaxRaycastDistance
+      value: 9999
+      objectReference: {fileID: 0}
     - target: {fileID: 2998687824649322848, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.334
@@ -1242,10 +1197,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Origin (XR Rig) Custom
       objectReference: {fileID: 0}
+    - target: {fileID: 7237562039802952643, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7797930253661136458, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 804510653}
   m_SourcePrefab: {fileID: 100100000, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
 --- !u!1 &1682790462
 GameObject:
@@ -1374,6 +1336,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &1965339987 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4edd5ad2ab3bcb24ba66f0f4a10c0a15, type: 3}
+  m_PrefabInstance: {fileID: 456752910}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1967121734
 GameObject:
   m_ObjectHideFlags: 0
@@ -1403,6 +1370,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3421620acc25d97469fc2d051515a55c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Score
+  _stationsAmount: 2
 --- !u!4 &1967121736
 Transform:
   m_ObjectHideFlags: 0
@@ -1684,9 +1652,7 @@ SceneRoots:
   - {fileID: 418656017}
   - {fileID: 833387537}
   - {fileID: 952216410}
-  - {fileID: 952815076}
   - {fileID: 1143430063}
   - {fileID: 2142902305}
   - {fileID: 1967121736}
-  - {fileID: 456752910}
   - {fileID: 1131368919}
