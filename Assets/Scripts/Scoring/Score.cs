@@ -9,6 +9,8 @@ public class Score : MonoBehaviour
     public float ScoreValue => _score;
 
     [SerializeField] private int _stationsAmount = 2;
+    private int _totalGazePoints;
+    private int _collectedGazePoints;
 
     void Start()
     {
@@ -38,5 +40,17 @@ public class Score : MonoBehaviour
         _score += delta;
         Logger.LogInfo($"Score changed by: {delta*_stationsAmount}. After scaling: {delta}. New Score {_score}", "Score.cs");
         return _score;
+    }
+
+    public void RegisterGazeInterest(XRGazeInterest gazeInterest)
+    {
+        _totalGazePoints += gazeInterest.Value;
+    }
+
+    public void CollectedGazeInterest(XRGazeInterest gazeInterest)
+    {
+        _collectedGazePoints += gazeInterest.Value;
+
+        Logger.LogInfo($"Current Gaze Scoring: {(float)_collectedGazePoints/(float)_totalGazePoints}", transform);
     }
 }
