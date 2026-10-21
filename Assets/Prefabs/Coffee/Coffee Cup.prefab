@@ -1,5 +1,58 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &300183745838080380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6554093494830916502}
+  - component: {fileID: 8858880968579026423}
+  m_Layer: 0
+  m_Name: SippingHitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6554093494830916502
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300183745838080380}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2395551672861168999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &8858880968579026423
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300183745838080380}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.005
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2442898363773041678
 GameObject:
   m_ObjectHideFlags: 0
@@ -125,6 +178,7 @@ Transform:
   - {fileID: 4829767056521503567}
   - {fileID: 2902790193835166661}
   - {fileID: 3137561435993995744}
+  - {fileID: 6554093494830916502}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5726486373202016052
@@ -141,9 +195,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LiquidSpill
   _spillSpeed: 0.5
   _startFillValue: 0
-  _spillBuffer: 1
+  _spillBuffer: 3
   _liquidRenderer: {fileID: 7886344791463474554}
-  _zeroSnapValue: 0.12
+  _zeroSnapValue: 0.08
   _liquidColor: {r: 0.3301887, g: 0.16259876, b: 0, a: 0}
 --- !u!54 &1266753876892533269
 Rigidbody:

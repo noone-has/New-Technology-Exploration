@@ -25,19 +25,22 @@ public class Liquid : MonoBehaviour
         set { _liquidColor = value; }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _currentFill = _startFillValue;
     }
 
-    // Update is called once per frame
     void Update()
     {
         Spill();
 
-        //fill value in the shader is -1 - 1
+        //fill value in the shader is -1 to 1
         float shaderFillValue = _currentFill*2-1;
+        Logger.LogDebug($"SHADERFILLVALUE:{shaderFillValue}");
+        if(shaderFillValue == -1)
+        {
+            shaderFillValue = -1.2f;
+        }
         //shadergraph variables are referenced with a _ prefix thats just how it is.
         _liquidRenderer.material.SetFloat("_Fill", shaderFillValue);
         _liquidRenderer.material.SetColor("_SideColor", _liquidColor);

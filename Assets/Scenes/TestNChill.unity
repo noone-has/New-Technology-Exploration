@@ -856,6 +856,9 @@ MonoBehaviour:
   m_ParentInteractableObject: {fileID: 0}
   _value: 5
   _minimumGazeTime: 3
+  OnInterestCollected:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!135 &1131368916
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -902,7 +905,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 9117134c70a597b46943c92f1532e374, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1235,6 +1238,9 @@ MonoBehaviour:
   m_ParentInteractableObject: {fileID: 0}
   _value: 10
   _minimumGazeTime: 5
+  OnInterestCollected:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!135 &1151773815
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1281,7 +1287,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: a7507b5c85e20d349a2e31f0f479f238, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1346,7 +1352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2998687824649322848, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.334
+      value: -1.869
       objectReference: {fileID: 0}
     - target: {fileID: 2998687824649322848, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1354,7 +1360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2998687824649322848, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.509
+      value: -2.539
       objectReference: {fileID: 0}
     - target: {fileID: 2998687824649322848, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
       propertyPath: m_LocalRotation.w
