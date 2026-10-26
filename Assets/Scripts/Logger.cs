@@ -76,4 +76,19 @@ public static class Logger
     {
         Log(msg, "?", LogLevel.Debug);
     }
+
+    public static void LogDebug(Object @object)
+    {
+        Log(@object.ToString(), "?", LogLevel.Debug);
+    }
+
+    public static void LogDebug(Object @object, string sender)
+    {
+        Log(@object.ToString(), sender, LogLevel.Debug);
+    }
+
+    public static void LogDebug(object @object, Transform sender)
+    {
+        Log(@object.ToString(), sender.name, LogLevel.Debug);
+    }
 }

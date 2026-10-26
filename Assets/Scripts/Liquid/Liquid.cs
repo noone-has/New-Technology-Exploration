@@ -1,38 +1,100 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.LowLevelPhysics2D;
 
 public class Liquid : MonoBehaviour
 {
-    [SerializeField] private float _spillSpeed;
-    [SerializeField] private float _startFillValue;
+    [SerializeField] protected float _spillSpeed;
+    [SerializeField] protected float _startFillValue;
     [Tooltip("Degrees of extra tilt on top of the tilt angle that is accepted.")]
-    [SerializeField] private float _spillBuffer;
+    [SerializeField] protected float _spillBuffer;
+    [Tooltip("Number of points that will be used to determine if the liquid should spill.")]
+    [SerializeField] protected int _rimCheckPoints = 16;
+    [Tooltip("Radius of the rim")]
+    [SerializeField] protected float _rimRadius;
+    [Tooltip("This transform is used for determining the height of the rim of the cup. Position it there before playing.")]
+    [SerializeField] protected Transform _rimTop;
+    [Tooltip("This transform is used for determining the height of the bottom of the cup. Position it there before playing.")]
+    [SerializeField] protected Transform _cupBottom;
+    [Tooltip("This transform is used for keeping track of the surface height of the liquid. Position it there before playing.")]
+    [SerializeField] protected Transform _liquidTopTransform;
     [Tooltip("Renderer of the liquid object that has the liquid shader.")]
-    [SerializeField] private Renderer _liquidRenderer;
+    [SerializeField] protected Renderer _liquidRenderer;
     [Tooltip("Value at which the fill value will snap down to zero.")]
-    [SerializeField] private float _zeroSnapValue = 0.05f;
+    [SerializeField] protected float _zeroSnapValue = 0.05f;
 
-    private float _currentFill;
+    protected float _currentFill;
     public float currentFill
     {
         get { return _currentFill; }
         set { _currentFill = value; }
     }
 
-    [SerializeField] private Color _liquidColor;
+    [SerializeField] protected Color _liquidColor;
     public Color liquidColor
     {
         get { return _liquidColor; }
         set { _liquidColor = value; }
     }
 
+    protected List<Transform> _rimCheckTranforms = new();
+
+    public float currentLiquidDrainAmount;
+
     void Start()
     {
         _currentFill = _startFillValue;
+
+        //instantiate the points for checking the rim
+        foreach(Vector3 spawnPos in GetRimPoints(_rimCheckPoints, _rimRadius))
+        {
+            GameObject newPoint = new GameObject();
+            newPoint.transform.SetParent(transform);
+            newPoint.transform.position = spawnPos;
+            _rimCheckTranforms.Add(newPoint.transform);
+        }
+    }
+
+    Vector3[] GetRimPoints(int pointNum, float radius)
+    {
+        Vector3[] points = new Vector3[pointNum];
+
+        for(int i = 0; i < _rimCheckPoints; i++)
+        {
+            float radians = 2 * Mathf.PI / _rimCheckPoints * i;
+
+            float vertical = Mathf.Sin(radians);
+            float horizontal = Mathf.Cos(radians);
+
+            Vector3 spawnPoint = new Vector3(horizontal, 0, vertical);
+            spawnPoint *= _rimRadius;
+
+            spawnPoint = _rimTop.position + spawnPoint;
+
+            points[i] = spawnPoint;
+        }
+
+        return points;
+    }
+
+    Transform GetRimCheckTransform()
+    {
+        Transform lowestTransform = _rimCheckTranforms[0];
+
+        foreach(Transform rimCheckTransform in _rimCheckTranforms)
+        {
+            if(rimCheckTransform.position.y < lowestTransform.position.y)
+            {
+                lowestTransform = rimCheckTransform;
+            }
+        }
+
+        return lowestTransform;
     }
 
     void Update()
     {
-        Spill();
+        UpdateFillValue();
 
         //fill value in the shader is -1 to 1
         float shaderFillValue = _currentFill*2-1;
@@ -44,48 +106,56 @@ public class Liquid : MonoBehaviour
         //shadergraph variables are referenced with a _ prefix thats just how it is.
         _liquidRenderer.material.SetFloat("_Fill", shaderFillValue);
         _liquidRenderer.material.SetColor("_SideColor", _liquidColor);
+        _liquidRenderer.material.SetFloat("_SurfaceWorldY", _liquidTopTransform.position.y);
     }
 
-    private void Spill()
+    private void UpdateFillValue()
     {
-        float xRotation = transform.rotation.eulerAngles.x;
+        Logger.LogDebug(_liquidTopTransform.ToString());
 
-        float xTilt=0f;
-        if(xRotation >= 270f && xRotation < 360f)
+        Transform rimCheckTransform = GetRimCheckTransform();
+        float positionDelta = _liquidTopTransform.position.y - rimCheckTransform.position.y;
+
+        if (positionDelta > 0f)
         {
-            xTilt = 360-xRotation;
+            DecreaseFluid(positionDelta * _spillSpeed * Time.deltaTime);
+
+            //update the liquid top position.
+            //Vector3 liquidPositionDelta = new Vector3(0, _currentFill*0.01f, 0);
+            Vector3 newLiquidPos = _liquidTopTransform.localPosition;
+            newLiquidPos.y = _currentFill*0.01f;
+            _liquidTopTransform.localPosition = newLiquidPos;
+
+            Logger.LogDebug($"SPILLING!! new fill value:{_currentFill}, position delta:{positionDelta}, DECREASING BY fluid: {positionDelta * Time.deltaTime}, Decreasing liquidtoppos by:{-positionDelta * _spillSpeed * Time.deltaTime}");
         }
-        else if(xRotation > 0f && xRotation <= 90f)
+    }
+
+    protected virtual void DecreaseFluid(float decreaseAmount)
+    {
+        _currentFill -= decreaseAmount;
+        currentLiquidDrainAmount = decreaseAmount;
+        if(_currentFill <= _zeroSnapValue) _currentFill = 0f;
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+
+        if(_rimCheckTranforms.Count > 0)
         {
-            xTilt = xRotation;
+            foreach(Transform t in _rimCheckTranforms)
+            {
+                Gizmos.DrawIcon(t.position, "Rim check point");
+            }
         }
-
-        float zRotation = transform.rotation.eulerAngles.z;
-
-        float zTilt=0f;
-        if(zRotation >= 270f && zRotation < 360f)
+        else
         {
-            xTilt = 360-zRotation;
+            foreach(Vector3 p in GetRimPoints(_rimCheckPoints, _rimRadius))
+            {
+                Gizmos.DrawIcon(p, "Rim check point");
+            }
         }
-        else if(zRotation > 0f && zRotation <= 90f)
-        {
-            xTilt = zRotation;
-        }
 
-        float tilt = Mathf.Max(xTilt, zTilt);
-        if(tilt <= 0) return;
-
-        //max tilt is factor of cup "emptyness" times 90 deg (completely sideways) plus the buffer.
-        float maxTilt = (1-_currentFill)*90f+_spillBuffer;
-
-        float tiltDelta = tilt - maxTilt;
-
-        if(tiltDelta > 0f)
-        {
-            _currentFill -= _spillSpeed * Time.deltaTime;
-            if(_currentFill <= _zeroSnapValue) _currentFill = 0f;
-
-            Logger.LogDebug($"SPILLING!! new fill value:{_currentFill}");
-        }
+        Gizmos.DrawIcon(_liquidTopTransform.position, "Liquid top", true, Color.green);
     }
 }

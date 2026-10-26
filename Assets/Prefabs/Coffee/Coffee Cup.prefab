@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &142846188217242398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1328258413393740793}
+  m_Layer: 0
+  m_Name: RimTop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1328258413393740793
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142846188217242398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.01, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2395551672861168999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &300183745838080380
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,7 +43,7 @@ GameObject:
   - component: {fileID: 8858880968579026423}
   m_Layer: 0
   m_Name: SippingHitbox
-  m_TagString: Untagged
+  m_TagString: CoffeeCup
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -53,6 +84,37 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.005
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &712667764439641348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2064835044117932352}
+  m_Layer: 0
+  m_Name: CupBottom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2064835044117932352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712667764439641348}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.00863, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2395551672861168999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2442898363773041678
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,7 +214,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2395551672861168999}
-  - component: {fileID: 5726486373202016052}
+  - component: {fileID: 8801282072329143966}
   - component: {fileID: 1266753876892533269}
   - component: {fileID: 759062544559744700}
   m_Layer: 0
@@ -179,9 +241,12 @@ Transform:
   - {fileID: 2902790193835166661}
   - {fileID: 3137561435993995744}
   - {fileID: 6554093494830916502}
+  - {fileID: 1328258413393740793}
+  - {fileID: 2064835044117932352}
+  - {fileID: 8759605405359357948}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5726486373202016052
+--- !u!114 &8801282072329143966
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -190,15 +255,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 4351279252800929568}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed1ccfa677ed2c7419b37b634a427318, type: 3}
+  m_Script: {fileID: 11500000, guid: f0531643331384a4db9056ed7862b283, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LiquidSpill
-  _spillSpeed: 0.5
-  _startFillValue: 0
+  m_EditorClassIdentifier: Assembly-CSharp::CoffeeLiquid
+  _spillSpeed: 5
+  _startFillValue: 1
   _spillBuffer: 3
+  _rimCheckPoints: 16
+  _rimRadius: 0.028
+  _rimTop: {fileID: 1328258413393740793}
+  _cupBottom: {fileID: 2064835044117932352}
+  _liquidTopTransform: {fileID: 8759605405359357948}
   _liquidRenderer: {fileID: 7886344791463474554}
   _zeroSnapValue: 0.08
-  _liquidColor: {r: 0.3301887, g: 0.16259876, b: 0, a: 0}
+  _liquidColor: {r: 0.32941177, g: 0.16078432, b: 0, a: 0}
+  currentLiquidDrainAmount: 0
 --- !u!54 &1266753876892533269
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -355,6 +426,37 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!1 &5373270818791944367
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8759605405359357948}
+  m_Layer: 0
+  m_Name: LiquidTop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8759605405359357948
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5373270818791944367}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.01, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2395551672861168999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6966882590116743908
 GameObject:
   m_ObjectHideFlags: 0
