@@ -40,7 +40,7 @@ public class CoffeeBrewer : MonoBehaviour
         if (_isBrewing && _cupInteractable != null)
         {
             Liquid liquid = _cupInteractable.GetComponent<Liquid>();
-            liquid.currentFill += 1/_targetExtractionTime*Time.deltaTime;
+            liquid.EditSurfaceY(1/_targetExtractionTime*Time.deltaTime);
         }
     }
 

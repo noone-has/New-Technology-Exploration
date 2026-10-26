@@ -258,18 +258,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0531643331384a4db9056ed7862b283, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoffeeLiquid
-  _spillSpeed: 5
+  _spillSpeed: 0.01
   _startFillValue: 1
-  _spillBuffer: 3
+  _spillBuffer: 0.01
   _rimCheckPoints: 16
   _rimRadius: 0.028
   _rimTop: {fileID: 1328258413393740793}
-  _cupBottom: {fileID: 2064835044117932352}
   _liquidTopTransform: {fileID: 8759605405359357948}
   _liquidRenderer: {fileID: 7886344791463474554}
-  _zeroSnapValue: 0.08
   _liquidColor: {r: 0.32941177, g: 0.16078432, b: 0, a: 0}
-  currentLiquidDrainAmount: 0
+  liquidSurfaceYDelta: 0
 --- !u!54 &1266753876892533269
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.LowLevelPhysics2D;
 
 public class Liquid : MonoBehaviour
 {
     [SerializeField] protected float _spillSpeed;
     [SerializeField] protected float _startFillValue;
     [Tooltip("Degrees of extra tilt on top of the tilt angle that is accepted.")]
-    [SerializeField] protected float _spillBuffer;
+    [SerializeField] protected float _spillBuffer = 0;
     [Tooltip("Number of points that will be used to determine if the liquid should spill.")]
     [SerializeField] protected int _rimCheckPoints = 16;
     [Tooltip("Radius of the rim")]
@@ -15,20 +14,10 @@ public class Liquid : MonoBehaviour
     [Tooltip("This transform is used for determining the height of the rim of the cup. Position it there before playing.")]
     [SerializeField] protected Transform _rimTop;
     [Tooltip("This transform is used for determining the height of the bottom of the cup. Position it there before playing.")]
-    [SerializeField] protected Transform _cupBottom;
-    [Tooltip("This transform is used for keeping track of the surface height of the liquid. Position it there before playing.")]
     [SerializeField] protected Transform _liquidTopTransform;
     [Tooltip("Renderer of the liquid object that has the liquid shader.")]
     [SerializeField] protected Renderer _liquidRenderer;
-    [Tooltip("Value at which the fill value will snap down to zero.")]
-    [SerializeField] protected float _zeroSnapValue = 0.05f;
 
-    protected float _currentFill;
-    public float currentFill
-    {
-        get { return _currentFill; }
-        set { _currentFill = value; }
-    }
 
     [SerializeField] protected Color _liquidColor;
     public Color liquidColor
@@ -39,12 +28,10 @@ public class Liquid : MonoBehaviour
 
     protected List<Transform> _rimCheckTranforms = new();
 
-    public float currentLiquidDrainAmount;
+    public float liquidSurfaceYDelta;
 
     void Start()
     {
-        _currentFill = _startFillValue;
-
         //instantiate the points for checking the rim
         foreach(Vector3 spawnPos in GetRimPoints(_rimCheckPoints, _rimRadius))
         {
@@ -96,45 +83,41 @@ public class Liquid : MonoBehaviour
     {
         UpdateFillValue();
 
-        //fill value in the shader is -1 to 1
-        float shaderFillValue = _currentFill*2-1;
-        Logger.LogDebug($"SHADERFILLVALUE:{shaderFillValue}");
-        if(shaderFillValue == -1)
-        {
-            shaderFillValue = -1.2f;
-        }
+        //make the _liquidTopTransform stay in the center of the cup to avoid funky desync.
+        Vector3 adjustedPos = _liquidTopTransform.position;
+        adjustedPos.x = transform.position.x;
+        adjustedPos.z = transform.position.z;
+        _liquidTopTransform.position = adjustedPos;
+
         //shadergraph variables are referenced with a _ prefix thats just how it is.
-        _liquidRenderer.material.SetFloat("_Fill", shaderFillValue);
         _liquidRenderer.material.SetColor("_SideColor", _liquidColor);
         _liquidRenderer.material.SetFloat("_SurfaceWorldY", _liquidTopTransform.position.y);
     }
 
     private void UpdateFillValue()
     {
-        Logger.LogDebug(_liquidTopTransform.ToString());
-
         Transform rimCheckTransform = GetRimCheckTransform();
         float positionDelta = _liquidTopTransform.position.y - rimCheckTransform.position.y;
 
+        //update this public variable for other classes to use.
+        liquidSurfaceYDelta = positionDelta;
+
         if (positionDelta > 0f)
         {
-            DecreaseFluid(positionDelta * _spillSpeed * Time.deltaTime);
-
-            //update the liquid top position.
-            //Vector3 liquidPositionDelta = new Vector3(0, _currentFill*0.01f, 0);
-            Vector3 newLiquidPos = _liquidTopTransform.localPosition;
-            newLiquidPos.y = _currentFill*0.01f;
-            _liquidTopTransform.localPosition = newLiquidPos;
-
-            Logger.LogDebug($"SPILLING!! new fill value:{_currentFill}, position delta:{positionDelta}, DECREASING BY fluid: {positionDelta * Time.deltaTime}, Decreasing liquidtoppos by:{-positionDelta * _spillSpeed * Time.deltaTime}");
+            //update the liquids' surface Y position.
+            EditSurfaceY(-_spillSpeed * Time.deltaTime);
         }
     }
 
-    protected virtual void DecreaseFluid(float decreaseAmount)
+    /// <summary>
+    /// Changes the Y value of the liquid surface. In other words it changes the fill of the fluid.
+    /// </summary>
+    /// <param name="delta">Value to change to Y by.</param>
+    public void EditSurfaceY(float delta)
     {
-        _currentFill -= decreaseAmount;
-        currentLiquidDrainAmount = decreaseAmount;
-        if(_currentFill <= _zeroSnapValue) _currentFill = 0f;
+        Vector3 newPos = _liquidTopTransform.position;
+        newPos.y += delta;
+        _liquidTopTransform.position = newPos;
     }
 
     void OnDrawGizmos()

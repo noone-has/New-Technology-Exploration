@@ -322,7 +322,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &411095237
 Transform:
   m_ObjectHideFlags: 0
@@ -1793,6 +1793,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _coffeeCupTag: CoffeeCup
+  _maxDrinkSpeed: 0.0045
+  _sipTimeout: 0.85
 --- !u!4 &1965339987 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4edd5ad2ab3bcb24ba66f0f4a10c0a15, type: 3}
