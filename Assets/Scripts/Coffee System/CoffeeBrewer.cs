@@ -9,6 +9,7 @@ public class CoffeeBrewer : MonoBehaviour
 {
     [SerializeField] private XRSocketInteractor _cupSocket;
     [SerializeField] private float _targetExtractionTime = 25f;
+    [SerializeField] private float _coffeeFillSpeed;
     [SerializeField] private TMP_Text _scoreText;
 
     [Tooltip("Deviation in extraction time (s) that maximum strenght/weakness to be applied to the Score.")]
@@ -40,7 +41,7 @@ public class CoffeeBrewer : MonoBehaviour
         if (_isBrewing && _cupInteractable != null)
         {
             Liquid liquid = _cupInteractable.GetComponent<Liquid>();
-            liquid.EditSurfaceY(1/_targetExtractionTime*Time.deltaTime);
+            liquid.EditSurfaceY(1/_targetExtractionTime*_coffeeFillSpeed*Time.deltaTime);
         }
     }
 
@@ -83,6 +84,7 @@ public class CoffeeBrewer : MonoBehaviour
 
             float scoreAdjustValue = Mathf.InverseLerp(-_maxDeviation, _maxDeviation, deviationFromTarget) * 2 - 1;
             Score.instance.AdjustScoreValue(scoreAdjustValue);
+            Score.instance.isCoffeeDone = true;
         }
     }
 }

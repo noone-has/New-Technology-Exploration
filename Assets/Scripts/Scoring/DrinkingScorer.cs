@@ -6,6 +6,7 @@ public class DrinkingScorer : MonoBehaviour
     [SerializeField] private float _maxDrinkSpeed;
     [Tooltip("Time buffer after the cup stops draining after which it actually counts as the end of a sip.")]
     [SerializeField] private float _sipTimeout = 1.5f;
+    [SerializeField] private float _minimumSipTime = 2f;
 
     private CoffeeLiquid _coffeeLiquid;
 
@@ -41,24 +42,36 @@ public class DrinkingScorer : MonoBehaviour
             if(Mathf.Abs(_coffeeLiquid.liquidSurfaceYDelta) > _maxDrinkSpeed)
             {
                 Logger.LogInfo("Sipped too fast! Sip cancelled.", transform);
+                _isSipping = false;
             }
         }
         else if(_isSipping && _coffeeLiquid.liquidSurfaceYDelta <= 0)
         {
-            if (!_isSipBeingStopped)
+            if (!_isSipBeingStopped) //if coffee is not draining, start stopping the sip.
             {
                 _isSipBeingStopped = true;
                 _sipStopTimeStamp = Time.time;
             }
             else
             {
-                if(Time.time - _sipStopTimeStamp > _sipTimeout)
+                if(Time.time - _sipStopTimeStamp > _sipTimeout) //coffee has stopped draining for long enough that it counts as a stopped sip.
                 {
-                    Logger.LogInfo("Sip stopped.", transform);
-                    _isSipping = false;
+                    //Logger.LogInfo("Sip stopped.", transform);
                     _isSipBeingStopped = false;
+                    SipCompleted();
                 }
             }
+        }
+    }
+
+    void SipCompleted()
+    {
+        _isSipping = false;
+        float sipTime = Time.time - _sipStartTimeStamp;
+        Logger.LogInfo($"Sipped for {sipTime}s.", transform);
+        if(sipTime > _minimumSipTime && Score.instance.ScoringPhase == ScoringPhase.Drinking)
+        {
+            Score.instance.AddSippingPoints();
         }
     }
 

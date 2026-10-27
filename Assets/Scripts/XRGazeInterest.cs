@@ -43,7 +43,7 @@ public class XRGazeInterest : XRBaseInteractable
     void Update()
     {
         float timeGazed = Time.time - _startGazeTimeStamp;
-        if(timeGazed > _minimumGazeTime && _isGazedAt && !_isCollected)
+        if(timeGazed > _minimumGazeTime && _isGazedAt && !_isCollected && Score.instance.ScoringPhase == ScoringPhase.Drinking)
         {
             Logger.LogInfo($"Looked at {transform} for {timeGazed} seconds and earned {_value} points!", transform);
             OnCollected();

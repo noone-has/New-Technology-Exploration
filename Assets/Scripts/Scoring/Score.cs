@@ -1,16 +1,32 @@
 using TMPro;
 using UnityEngine;
 
+public enum ScoringPhase
+{
+    Preparing,
+    Drinking,
+    Done
+}
+
 public class Score : MonoBehaviour
 {
     public static Score instance;
+    public bool isCoffeeDone;
 
     private float _score;
     public float ScoreValue => _score;
 
+    private ScoringPhase _scoringPhase = ScoringPhase.Preparing;
+    public ScoringPhase ScoringPhase => _scoringPhase;
+
     [SerializeField] private int _stationsAmount = 2;
+
     private int _totalGazePoints;
     private int _collectedGazePoints;
+
+    [SerializeField] private int _sipPoints;
+    [SerializeField] private int _targetDrinkingPoints;
+    private int _collectedDrinkingPoints;
 
     void Start()
     {
@@ -29,6 +45,12 @@ public class Score : MonoBehaviour
         Logger.LogInfo($"Starting Score: {_score}", transform);
     }
 
+    public void SetScoringPhase(ScoringPhase newScoringPhase)
+    {
+        _scoringPhase = newScoringPhase;
+        Logger.LogInfo($"Scoring Phase is now: {_scoringPhase}", transform);
+    }
+
     /// <summary>
     /// Adjust the score value
     /// </summary>
@@ -36,6 +58,8 @@ public class Score : MonoBehaviour
     /// <returns>The new score.</returns>
     public float AdjustScoreValue(float delta)
     {
+        if(_scoringPhase != ScoringPhase.Preparing) return _score;
+
         delta/=_stationsAmount;
         _score += delta;
         Logger.LogInfo($"Score changed by: {delta*_stationsAmount}. After scaling: {delta}. New Score {_score}", "Score.cs");
@@ -52,5 +76,11 @@ public class Score : MonoBehaviour
         _collectedGazePoints += gazeInterest.Value;
 
         Logger.LogInfo($"Current Gaze Scoring: {(float)_collectedGazePoints/(float)_totalGazePoints}", transform);
+    }
+
+    public void AddSippingPoints()
+    {
+        _collectedDrinkingPoints += _sipPoints;
+        Logger.LogInfo($"Drinking points added: {_sipPoints}. Total is now {_collectedDrinkingPoints}.", transform);
     }
 }
