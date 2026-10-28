@@ -93,6 +93,6 @@ public class CoffeeGrinder : MonoBehaviour
         //Reads the absolute rotation around the Y-axis (values will reset between 0 and 360)
         float currentYRotation = transform.localEulerAngles.y;
         
-        Debug.Log("Current Y Rotation: " + currentYRotation);
+        Logger.LogDebug("Current Y Rotation: " + currentYRotation);
     }
 }
