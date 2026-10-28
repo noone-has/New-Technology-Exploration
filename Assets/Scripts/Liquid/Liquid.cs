@@ -13,6 +13,8 @@ public class Liquid : MonoBehaviour
     [SerializeField] protected float _rimRadius;
     [Tooltip("This transform is used for determining the height of the rim of the cup. Position it there before playing.")]
     [SerializeField] protected Transform _rimTop;
+    [Tooltip("This transform is used for determining the bottom the cup. Position it there before playing.")]
+    [SerializeField] protected Transform _cupBottom;
     [Tooltip("This transform is used for determining the height of the bottom of the cup. Position it there before playing.")]
     [SerializeField] protected Transform _liquidTopTransform;
     [Tooltip("Renderer of the liquid object that has the liquid shader.")]
@@ -27,22 +29,30 @@ public class Liquid : MonoBehaviour
     }
 
     protected List<Transform> _rimCheckTranforms = new();
+    protected List<Transform> _cupBottomCheckTransforms = new();
 
     public float liquidSurfaceYDelta;
 
     void Start()
     {
         //instantiate the points for checking the rim
-        foreach(Vector3 spawnPos in GetRimPoints(_rimCheckPoints, _rimRadius))
+        foreach(Vector3 spawnPos in GetCirclePoints(_rimCheckPoints, _rimRadius, _rimTop))
         {
             GameObject newPoint = new GameObject();
             newPoint.transform.SetParent(transform);
             newPoint.transform.position = spawnPos;
             _rimCheckTranforms.Add(newPoint.transform);
         }
+        foreach(Vector3 spawnPos in GetCirclePoints(_rimCheckPoints, _rimRadius, _cupBottom))
+        {
+            GameObject newPoint = new GameObject();
+            newPoint.transform.SetParent(transform);
+            newPoint.transform.position = spawnPos;
+            _cupBottomCheckTransforms.Add(newPoint.transform);
+        }
     }
 
-    Vector3[] GetRimPoints(int pointNum, float radius)
+    Vector3[] GetCirclePoints(int pointNum, float radius, Transform baseTransform)
     {
         Vector3[] points = new Vector3[pointNum];
 
@@ -54,9 +64,9 @@ public class Liquid : MonoBehaviour
             float horizontal = Mathf.Cos(radians);
 
             Vector3 spawnPoint = new Vector3(horizontal, 0, vertical);
-            spawnPoint *= _rimRadius;
+            spawnPoint *= radius;
 
-            spawnPoint = _rimTop.position + spawnPoint;
+            spawnPoint = baseTransform.position + spawnPoint;
 
             points[i] = spawnPoint;
         }
@@ -64,15 +74,15 @@ public class Liquid : MonoBehaviour
         return points;
     }
 
-    Transform GetRimCheckTransform()
+    Transform GetLowestTransform(List<Transform> transforms)
     {
-        Transform lowestTransform = _rimCheckTranforms[0];
+        Transform lowestTransform = transforms[0];
 
-        foreach(Transform rimCheckTransform in _rimCheckTranforms)
+        foreach(Transform t in transforms)
         {
-            if(rimCheckTransform.position.y < lowestTransform.position.y)
+            if(t.position.y < lowestTransform.position.y)
             {
-                lowestTransform = rimCheckTransform;
+                lowestTransform = t;
             }
         }
 
@@ -82,7 +92,7 @@ public class Liquid : MonoBehaviour
     void Update()
     {
         UpdateFillValue();
-
+        //Logger.LogDebug(IsEmpty().ToString());
         //make the _liquidTopTransform stay in the center of the cup to avoid funky desync.
         Vector3 adjustedPos = _liquidTopTransform.position;
         adjustedPos.x = transform.position.x;
@@ -92,11 +102,17 @@ public class Liquid : MonoBehaviour
         //shadergraph variables are referenced with a _ prefix thats just how it is.
         _liquidRenderer.material.SetColor("_SideColor", _liquidColor);
         _liquidRenderer.material.SetFloat("_SurfaceWorldY", _liquidTopTransform.position.y);
+
+        if(Score.instance.ScoringPhase == ScoringPhase.Drinking && IsEmpty())
+        {
+            print("end game");
+            Score.instance.EndGameAndDisplayScore();
+        }
     }
 
     private void UpdateFillValue()
     {
-        Transform rimCheckTransform = GetRimCheckTransform();
+        Transform rimCheckTransform = GetLowestTransform(_rimCheckTranforms);
         float positionDelta = _liquidTopTransform.position.y - rimCheckTransform.position.y;
 
         //update this public variable for other classes to use.
@@ -120,6 +136,13 @@ public class Liquid : MonoBehaviour
         _liquidTopTransform.position = newPos;
     }
 
+    bool IsEmpty()
+    {
+        Transform lowestBottomCheckTransform = GetLowestTransform(_cupBottomCheckTransforms);
+
+        return lowestBottomCheckTransform.position.y > _liquidTopTransform.position.y;
+    }
+
     void OnDrawGizmos()
     {
         Gizmos.color = Color.green;
@@ -130,10 +153,18 @@ public class Liquid : MonoBehaviour
             {
                 Gizmos.DrawIcon(t.position, "Rim check point");
             }
+            foreach(Transform t in _cupBottomCheckTransforms)
+            {
+                Gizmos.DrawIcon(t.position, "Rim check point");
+            }
         }
         else
         {
-            foreach(Vector3 p in GetRimPoints(_rimCheckPoints, _rimRadius))
+            foreach(Vector3 p in GetCirclePoints(_rimCheckPoints, _rimRadius, _rimTop))
+            {
+                Gizmos.DrawIcon(p, "Rim check point");
+            }
+            foreach(Vector3 p in GetCirclePoints(_rimCheckPoints, _rimRadius, _cupBottom))
             {
                 Gizmos.DrawIcon(p, "Rim check point");
             }

@@ -25,8 +25,10 @@ public class Score : MonoBehaviour
     private int _collectedGazePoints;
 
     [SerializeField] private int _sipPoints;
-    [SerializeField] private int _targetDrinkingPoints;
+    [SerializeField] private int _targetSippingPoints;
     private int _collectedDrinkingPoints;
+
+    [SerializeField] FinalScoreDisplayer _finalScoreDisplayer;
 
     void Start()
     {
@@ -82,5 +84,24 @@ public class Score : MonoBehaviour
     {
         _collectedDrinkingPoints += _sipPoints;
         Logger.LogInfo($"Drinking points added: {_sipPoints}. Total is now {_collectedDrinkingPoints}.", transform);
+    }
+
+    public void EndGameAndDisplayScore()
+    {
+        _scoringPhase = ScoringPhase.Done;
+
+        _finalScoreDisplayer.DisplayFinalScore(GetFinalScore());
+    }
+
+    float GetFinalScore()
+    {
+        float sippingPoints = (float)_collectedDrinkingPoints / (float)_targetSippingPoints;
+        float gazingPoints = (float)_collectedGazePoints / (float)_totalGazePoints;
+        float preperationPoints = 1 - Mathf.Abs(_score);
+        float finalScore = (sippingPoints + gazingPoints + preperationPoints)/3;
+
+        Logger.LogInfo($"Score calculation: {sippingPoints} + {gazingPoints} + {preperationPoints} = {finalScore}", transform);
+
+        return finalScore;
     }
 }

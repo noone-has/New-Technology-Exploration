@@ -186,7 +186,7 @@ GameObject:
   - component: {fileID: 8801282072329143966}
   - component: {fileID: 1266753876892533269}
   - component: {fileID: 759062544559744700}
-  - component: {fileID: 3802088040790021250}
+  - component: {fileID: 3142102251553415886}
   m_Layer: 0
   m_Name: Coffee Cup
   m_TagString: Untagged
@@ -213,6 +213,7 @@ Transform:
   - {fileID: 6554093494830916502}
   - {fileID: 1328258413393740793}
   - {fileID: 8759605405359357948}
+  - {fileID: 1247267377863218644}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8801282072329143966
@@ -233,6 +234,7 @@ MonoBehaviour:
   _rimCheckPoints: 16
   _rimRadius: 0.028
   _rimTop: {fileID: 1328258413393740793}
+  _cupBottom: {fileID: 1247267377863218644}
   _liquidTopTransform: {fileID: 8759605405359357948}
   _liquidRenderer: {fileID: 7886344791463474554}
   _liquidColor: {r: 0.32941177, g: 0.16078432, b: 0, a: 0}
@@ -300,7 +302,7 @@ MonoBehaviour:
   m_HoverEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3802088040790021250}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Outline, Assembly-CSharp
         m_MethodName: set_OutlineWidth
         m_Mode: 4
@@ -315,7 +317,7 @@ MonoBehaviour:
   m_HoverExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3802088040790021250}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Outline, Assembly-CSharp
         m_MethodName: set_OutlineWidth
         m_Mode: 4
@@ -417,7 +419,7 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
---- !u!114 &3802088040790021250
+--- !u!114 &3142102251553415886
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -460,7 +462,38 @@ Transform:
   m_GameObject: {fileID: 5373270818791944367}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.00978, z: 0}
+  m_LocalPosition: {x: 0, y: -0.00879, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2395551672861168999}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5993404579667164013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1247267377863218644}
+  m_Layer: 0
+  m_Name: CupBottom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1247267377863218644
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5993404579667164013}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.00873, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
