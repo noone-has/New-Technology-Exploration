@@ -4,7 +4,6 @@ using Unity.VRTemplate;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class CoffeeGrinder : MonoBehaviour
 {
@@ -13,9 +12,12 @@ public class CoffeeGrinder : MonoBehaviour
     
     [SerializeField] private XRKnob _grindHandle;
 
+    [SerializeField] private InfoUI _infoUI;
+
     private Portafilter _portafilter;
     private float _currentGroundness = 0f;
     private float _lastHandleValue;
+    private bool _done = false; 
 
     void Start()
     {
@@ -67,7 +69,11 @@ public class CoffeeGrinder : MonoBehaviour
 
         Logger.LogInfo(_scoreText.text, transform);
 
+        _infoUI.ShowDoneUI();
+
         _currentGroundness = 0f;
+
+        _done = true;
     }
 
     public void OnObjectInserted(SelectEnterEventArgs args)
@@ -85,7 +91,7 @@ public class CoffeeGrinder : MonoBehaviour
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
             _portafilter = null;
-            EndGrind();
+            if(!_done) EndGrind();
         }
     }
     void Update()

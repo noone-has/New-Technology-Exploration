@@ -40,13 +40,14 @@ public class Portafilter : MonoBehaviour
     /// <param name="other">The other Collider involved in this collision.</param>
     void OnTriggerEnter(Collider other)
     {
-        if(other.transform.tag == _tamperTag)
+        if(other.transform.tag == _tamperTag && _filledValue > _tampedScale)
         {
             Transform tamper = other.transform;
             float angle = Quaternion.Angle(tamper.rotation, transform.rotation);
             Logger.LogDebug(angle.ToString());
             SetFilledValue(_tampedScale);
             EnableEspressoInteraction();
+            tamper.parent.GetComponent<InfoUI>().ShowDoneUI();
         }
     }
 

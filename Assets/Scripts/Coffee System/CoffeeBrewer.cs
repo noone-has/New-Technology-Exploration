@@ -14,11 +14,13 @@ public class CoffeeBrewer : MonoBehaviour
 
     [Tooltip("Deviation in extraction time (s) that maximum strenght/weakness to be applied to the Score.")]
     [SerializeField] private float _maxDeviation = 7.5f;
+    [SerializeField] InfoUI _infoUI;
 
     private bool _hasPortafilter = false;
 
     private bool _isBrewing;
     private float _extractionStartTime;
+    private bool _done = false;
 
     private XRGrabInteractable _cupInteractable;
 
@@ -73,14 +75,16 @@ public class CoffeeBrewer : MonoBehaviour
 
     public void StopBrewing()
     {
-        if (_isBrewing)
+        if (_isBrewing && !_done)
         {
+            _done = true;
             _isBrewing = false;
             float extractionTime = Time.time - _extractionStartTime;
             float deviationFromTarget = extractionTime - _targetExtractionTime;
             
             _scoreText.text = $"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s";
             Logger.LogInfo(_scoreText.text, transform);
+            _infoUI.ShowDoneUI();
 
             float scoreAdjustValue = Mathf.InverseLerp(-_maxDeviation, _maxDeviation, deviationFromTarget) * 2 - 1;
             Score.instance.AdjustScoreValue(scoreAdjustValue);
