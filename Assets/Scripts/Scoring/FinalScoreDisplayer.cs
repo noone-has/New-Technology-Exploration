@@ -8,13 +8,6 @@ struct ScoreBracket
     [Range(0,1)] [Tooltip("Inclusive")]
     public float scoreRangeMax;
     public GameObject uiObject;
-    /*
-    public ScoreBracket(float scoreRangeMin, float scoreRangeMax, GameObject uiObject)
-    {
-        this.scoreRangeMin = scoreRangeMin;
-        this.scoreRangeMax = scoreRangeMax;
-        this.uiObject = uiObject;
-    }*/
 }
 
 public class FinalScoreDisplayer : MonoBehaviour

@@ -14,10 +14,12 @@ public class CoffeeGrinder : MonoBehaviour
 
     [SerializeField] private InfoUI _infoUI;
 
+    [SerializeField] private ScoreBracket[] _coffeeStrenghtBrackets;
+
     private Portafilter _portafilter;
     private float _currentGroundness = 0f;
     private float _lastHandleValue;
-    private bool _done = false; 
+    private bool _done = false;
 
     void Start()
     {
@@ -34,6 +36,23 @@ public class CoffeeGrinder : MonoBehaviour
         _grindHandle.onValueChange.AddListener(UpdateCurrentGroundness);
 
         _lastHandleValue = _grindHandle.value;
+    }
+
+    void ShowStrenghtUI()
+    {
+        float strenght = (Score.instance.ScoreValue+1)/2;
+        Logger.LogInfo($"Coffee strenght: {strenght}", transform);
+        foreach(ScoreBracket bracket in _coffeeStrenghtBrackets)
+        {
+            if(strenght > bracket.scoreRangeMin && strenght <= bracket.scoreRangeMax)
+            {
+                bracket.uiObject.SetActive(true);
+            }
+            else
+            {
+                bracket.uiObject.SetActive(false);
+            }
+        }
     }
 
     private void UpdateCurrentGroundness(float newValue)
@@ -82,6 +101,7 @@ public class CoffeeGrinder : MonoBehaviour
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
             _portafilter = portafilter;
+            ShowStrenghtUI();
         }
     }
 
