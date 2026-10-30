@@ -12,7 +12,11 @@ public class CoffeeGrinder : MonoBehaviour
     [SerializeField] private TMP_Text _scoreText;
     
     [SerializeField] private XRKnob _grindHandle;
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _rotationSound;
 
+    private float _lastYRotation;
+    private float _rotationAmount = 0f;
     private Portafilter _portafilter;
     private float _currentGroundness = 0f;
     private float _lastHandleValue;
@@ -90,9 +94,21 @@ public class CoffeeGrinder : MonoBehaviour
     }
     void Update()
     {
-        //Reads the absolute rotation around the Y-axis (values will reset between 0 and 360)
-        float currentYRotation = transform.localEulerAngles.y;
-        
-        //Logger.LogDebug("Current Y Rotation: " + currentYRotation);
+        float currentYRotation = _grindHandle.transform.GetChild(0).localEulerAngles.y;
+        float delta = Mathf.DeltaAngle(_lastYRotation, currentYRotation);
+
+        if (delta > 0f)
+        {
+            _rotationAmount += delta;
+
+            if (_rotationAmount >= 35f)
+            {
+                _audioSource.PlayOneShot(_rotationSound);
+                _rotationAmount = 0f;
+                Debug.Log("Working");
+            }
+        }
+
+        _lastYRotation = currentYRotation;
     }
 }

@@ -85,6 +85,8 @@ MonoBehaviour:
   _coffeeFillSpeed: 0.058
   _scoreText: {fileID: 4742291196138811833}
   _maxDeviation: 7.5
+  _machineSound: {fileID: 0}
+  _pourSound: {fileID: 0}
 --- !u!1 &866612994274523599
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,7 +993,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2b97cd36b2fa637449ffa84f1fb1d6b9, type: 2}
+  - {fileID: 2100000, guid: 54b91a1c12cc18b48818559338931b7f, type: 2}
   - {fileID: 2100000, guid: 7a5eff5881744a54b979128004177a30, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0

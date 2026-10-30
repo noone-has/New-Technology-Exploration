@@ -7,6 +7,7 @@ public class DrinkingScorer : MonoBehaviour
     [Tooltip("Time buffer after the cup stops draining after which it actually counts as the end of a sip.")]
     [SerializeField] private float _sipTimeout = 1.5f;
     [SerializeField] private float _minimumSipTime = 2f;
+    [SerializeField] private AudioSource _drinkingAudio;
 
     private CoffeeLiquid _coffeeLiquid;
 
@@ -32,6 +33,10 @@ public class DrinkingScorer : MonoBehaviour
         if(_coffeeLiquid.liquidSurfaceYDelta > 0) //we are drinking
         {
             _isSipBeingStopped = false;
+            if (!_drinkingAudio.isPlaying)
+            {
+                _drinkingAudio.Play();
+            }
             if(!_isSipping) //if _isSipping is false this frame we just started sipping.
             {
                 _isSipping = true;
@@ -47,6 +52,7 @@ public class DrinkingScorer : MonoBehaviour
         }
         else if(_isSipping && _coffeeLiquid.liquidSurfaceYDelta <= 0)
         {
+            _drinkingAudio.Stop();
             if (!_isSipBeingStopped) //if coffee is not draining, start stopping the sip.
             {
                 _isSipBeingStopped = true;
