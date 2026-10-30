@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -10,7 +9,6 @@ public class CoffeeBrewer : MonoBehaviour
     [SerializeField] private XRSocketInteractor _cupSocket;
     [SerializeField] private float _targetExtractionTime = 25f;
     [SerializeField] private float _coffeeFillSpeed;
-    [SerializeField] private TMP_Text _scoreText;
 
     [Tooltip("Deviation in extraction time (s) that maximum strenght/weakness to be applied to the Score.")]
     [SerializeField] private float _maxDeviation = 7.5f;
@@ -82,8 +80,7 @@ public class CoffeeBrewer : MonoBehaviour
             float extractionTime = Time.time - _extractionStartTime;
             float deviationFromTarget = extractionTime - _targetExtractionTime;
             
-            _scoreText.text = $"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s";
-            Logger.LogInfo(_scoreText.text, transform);
+            Logger.LogInfo($"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s", transform);
             _infoUI.ShowDoneUI();
 
             float scoreAdjustValue = Mathf.InverseLerp(-_maxDeviation, _maxDeviation, deviationFromTarget) * 2 - 1;

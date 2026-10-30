@@ -1,20 +1,20 @@
-using System.Collections.Generic;
-using TMPro;
+using System.Collections;
 using Unity.VRTemplate;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class CoffeeGrinder : MonoBehaviour
 {
     [SerializeField] private Slider _groundnessDisplay;
-    [SerializeField] private TMP_Text _scoreText;
     
     [SerializeField] private XRKnob _grindHandle;
+    [SerializeField] private XRSocketInteractor _portafilterSocket;
 
     [SerializeField] private InfoUI _infoUI;
 
-    [SerializeField] private ScoreBracket[] _coffeeStrenghtBrackets;
+    [SerializeField] private float _coffeeStrenghtHideDelay = 5f;
 
     private Portafilter _portafilter;
     private float _currentGroundness = 0f;
@@ -36,23 +36,8 @@ public class CoffeeGrinder : MonoBehaviour
         _grindHandle.onValueChange.AddListener(UpdateCurrentGroundness);
 
         _lastHandleValue = _grindHandle.value;
-    }
 
-    void ShowStrenghtUI()
-    {
-        float strenght = (Score.instance.ScoreValue+1)/2;
-        Logger.LogInfo($"Coffee strenght: {strenght}", transform);
-        foreach(ScoreBracket bracket in _coffeeStrenghtBrackets)
-        {
-            if(strenght > bracket.scoreRangeMin && strenght <= bracket.scoreRangeMax)
-            {
-                bracket.uiObject.SetActive(true);
-            }
-            else
-            {
-                bracket.uiObject.SetActive(false);
-            }
-        }
+        _grindHandle.enabled = false;
     }
 
     private void UpdateCurrentGroundness(float newValue)
@@ -81,12 +66,10 @@ public class CoffeeGrinder : MonoBehaviour
 
     public void EndGrind()
     {
-        _scoreText.text = $"Bean groundness: {_currentGroundness}";
-        
         float scoreAdjustValue = _currentGroundness * 2 - 1;
         Score.instance.AdjustScoreValue(scoreAdjustValue);
 
-        Logger.LogInfo(_scoreText.text, transform);
+        Logger.LogInfo($"Bean groundness: {_currentGroundness}", transform);
 
         _infoUI.ShowDoneUI();
 
@@ -101,7 +84,7 @@ public class CoffeeGrinder : MonoBehaviour
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
             _portafilter = portafilter;
-            ShowStrenghtUI();
+            _grindHandle.enabled = true;
         }
     }
 
@@ -111,7 +94,11 @@ public class CoffeeGrinder : MonoBehaviour
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
             _portafilter = null;
-            if(!_done) EndGrind();
+            if(!_done) {
+                EndGrind();
+                _grindHandle.enabled = false;
+                _portafilterSocket.enabled = false;
+            }
         }
     }
     void Update()

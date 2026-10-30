@@ -84,7 +84,6 @@ MonoBehaviour:
   _cupSocket: {fileID: 3934385025175662886}
   _targetExtractionTime: 25
   _coffeeFillSpeed: 0.058
-  _scoreText: {fileID: 4742291196138811833}
   _maxDeviation: 7.5
   _infoUI: {fileID: 6925391665132712100}
 --- !u!1 &866612994274523599
@@ -1305,7 +1304,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1602531554603040817
 RectTransform:
   m_ObjectHideFlags: 0
