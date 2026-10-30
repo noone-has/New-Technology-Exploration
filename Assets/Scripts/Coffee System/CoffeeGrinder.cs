@@ -9,7 +9,6 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 public class CoffeeGrinder : MonoBehaviour
 {
     [SerializeField] private Slider _groundnessDisplay;
-    [SerializeField] private TMP_Text _scoreText;
     
     [SerializeField] private XRKnob _grindHandle;
     [SerializeField] private AudioSource _audioSource;
@@ -18,7 +17,7 @@ public class CoffeeGrinder : MonoBehaviour
 
     [SerializeField] private InfoUI _infoUI;
 
-    [SerializeField] private float _coffeeStrenghtHideDelay = 5f;
+    [SerializeField] private CoffeeStrenghtUI _coffeeStrenghtUI;
 
     private float _lastYRotation;
     private float _rotationAmount = 0f;
@@ -72,8 +71,6 @@ public class CoffeeGrinder : MonoBehaviour
 
     public void EndGrind()
     {
-        _scoreText.text = $"Bean groundness: {_currentGroundness}";
-        
         float scoreAdjustValue = _currentGroundness * 2 - 1;
         Score.instance.AdjustScoreValue(scoreAdjustValue);
 
@@ -93,6 +90,7 @@ public class CoffeeGrinder : MonoBehaviour
         {
             _portafilter = portafilter;
             _grindHandle.enabled = true;
+            _coffeeStrenghtUI.ShowAndHideStrenght();
         }
     }
 
@@ -101,12 +99,13 @@ public class CoffeeGrinder : MonoBehaviour
         //if there is a protafilter component attached to the object that was just inserted:
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
-            _portafilter = null;
             if(!_done) {
                 EndGrind();
                 _grindHandle.enabled = false;
                 _portafilterSocket.enabled = false;
+                _portafilter.CoffeeStrenghtUI.ShowAndHideStrenght();
             }
+            _portafilter = null;
         }
     }
     void Update()
@@ -122,7 +121,6 @@ public class CoffeeGrinder : MonoBehaviour
             {
                 _audioSource.PlayOneShot(_rotationSound);
                 _rotationAmount = 0f;
-                Debug.Log("Working");
             }
         }
 

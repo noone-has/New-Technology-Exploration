@@ -290,7 +290,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9a61d41545e501840b4248001d949a5c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 55e87c7fa060de142a8f2632ddeb4562, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -444,3 +444,4 @@ MonoBehaviour:
   - scoreRangeMin: 0.75
     scoreRangeMax: 1
     uiObject: {fileID: 4917779164447724001}
+  _hideDelay: 5

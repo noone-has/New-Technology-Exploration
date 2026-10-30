@@ -26,6 +26,8 @@ public class CoffeeBrewer : MonoBehaviour
     private float _extractionStartTime;
     private bool _done = false;
 
+    private CoffeeLiquid _coffeeLiquid;
+
     private XRGrabInteractable _cupInteractable;
 
     void Start()
@@ -52,8 +54,7 @@ public class CoffeeBrewer : MonoBehaviour
 
         if (_isBrewing && _cupInteractable != null)
         {
-            Liquid liquid = _cupInteractable.GetComponent<Liquid>();
-            liquid.EditSurfaceY(1 / _targetExtractionTime * _coffeeFillSpeed * Time.deltaTime);
+            _coffeeLiquid.EditSurfaceY(1 / _targetExtractionTime * _coffeeFillSpeed * Time.deltaTime);
         }
     }
 
@@ -65,6 +66,7 @@ public class CoffeeBrewer : MonoBehaviour
     private void OnCupPlaced(SelectEnterEventArgs args)
     {
         _cupInteractable = args.interactableObject.transform.GetComponent<XRGrabInteractable>();
+        _coffeeLiquid = _cupInteractable.GetComponent<CoffeeLiquid>();
     }
 
     private void OnCupRemoved(SelectExitEventArgs args)
@@ -76,6 +78,8 @@ public class CoffeeBrewer : MonoBehaviour
 
         _machineSound.Stop();
         _pourSound.Stop();
+
+        _coffeeLiquid.CoffeeStrenghtUI.ShowAndHideStrenght();
     }
 
     public void StartBrewing()

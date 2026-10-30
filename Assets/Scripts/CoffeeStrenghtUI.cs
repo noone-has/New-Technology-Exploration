@@ -4,10 +4,16 @@ using UnityEngine;
 public class CoffeeStrenghtUI : MonoBehaviour
 {
     [SerializeField] private ScoreBracket[] _coffeeStrenghtBrackets;
+    [SerializeField] private float _hideDelay = 5f;
 
     void Start()
     {
         HideStrenght();
+    }
+
+    public void ShowAndHideStrenght()
+    {
+        ShowStrenghtFor(_hideDelay);
     }
 
     public void ShowStrenghtFor(float seconds)

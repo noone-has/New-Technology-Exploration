@@ -145,6 +145,7 @@ MonoBehaviour:
     m_Bits: 13
   _coffeeObject: {fileID: 6216365381396402833}
   _tampedScale: 0.7
+  _coffeeStrenghtUI: {fileID: 3530249820655093066}
 --- !u!114 &4611104451966204072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -700,6 +701,18 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5.3973737
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5.3973737
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5.3973737
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -733,7 +746,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 108
+      value: 257
       objectReference: {fileID: 0}
     - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -756,6 +769,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+--- !u!114 &3530249820655093066 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8701769803874040019, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+  m_PrefabInstance: {fileID: 5205899529993944473}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b59ec60b510b44d4f9bcda554438f2ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!224 &7254460265479245014 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}

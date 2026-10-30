@@ -32,7 +32,7 @@ public class Score : MonoBehaviour
 
     [SerializeField] private TMP_Text _tempScoreText;
 
-    void Start()
+    void Awake()
     {
         if(instance != this && instance == null)
         {

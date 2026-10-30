@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class CoffeeLiquid : Liquid
 {
+
+    [SerializeField] private CoffeeStrenghtUI _coffeeStrenghtUI;
+    public CoffeeStrenghtUI CoffeeStrenghtUI => _coffeeStrenghtUI;
+
     /*
     [SerializeField] private LayerMask _sippingLayerMask;
     [SerializeField] private float _sippingPositionDetectRange = 0.5f;
