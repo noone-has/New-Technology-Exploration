@@ -44,7 +44,15 @@ public class Score : MonoBehaviour
             Destroy(gameObject);
         }
 
-        _score = Random.Range(-0.6f,0.6f);
+        bool weak = Random.value < 0.5f;
+        if (weak)
+        {
+            _score = Random.Range(-0.7f, -0.25f);
+        }
+        else
+        {
+            _score = Random.Range(0.25f, 0.7f);
+        }
 
         Logger.LogInfo($"Starting Score: {_score}", transform);
     }
