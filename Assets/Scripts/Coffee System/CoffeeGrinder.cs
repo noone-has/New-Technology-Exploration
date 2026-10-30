@@ -14,12 +14,18 @@ public class CoffeeGrinder : MonoBehaviour
     [SerializeField] private XRKnob _grindHandle;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private AudioClip _rotationSound;
+    [SerializeField] private XRSocketInteractor _portafilterSocket;
+
+    [SerializeField] private InfoUI _infoUI;
+
+    [SerializeField] private float _coffeeStrenghtHideDelay = 5f;
 
     private float _lastYRotation;
     private float _rotationAmount = 0f;
     private Portafilter _portafilter;
     private float _currentGroundness = 0f;
     private float _lastHandleValue;
+    private bool _done = false;
 
     void Start()
     {
@@ -36,6 +42,8 @@ public class CoffeeGrinder : MonoBehaviour
         _grindHandle.onValueChange.AddListener(UpdateCurrentGroundness);
 
         _lastHandleValue = _grindHandle.value;
+
+        _grindHandle.enabled = false;
     }
 
     private void UpdateCurrentGroundness(float newValue)
@@ -69,9 +77,13 @@ public class CoffeeGrinder : MonoBehaviour
         float scoreAdjustValue = _currentGroundness * 2 - 1;
         Score.instance.AdjustScoreValue(scoreAdjustValue);
 
-        Logger.LogInfo(_scoreText.text, transform);
+        Logger.LogInfo($"Bean groundness: {_currentGroundness}", transform);
+
+        _infoUI.ShowDoneUI();
 
         _currentGroundness = 0f;
+
+        _done = true;
     }
 
     public void OnObjectInserted(SelectEnterEventArgs args)
@@ -80,6 +92,7 @@ public class CoffeeGrinder : MonoBehaviour
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
             _portafilter = portafilter;
+            _grindHandle.enabled = true;
         }
     }
 
@@ -89,7 +102,11 @@ public class CoffeeGrinder : MonoBehaviour
         if(args.interactableObject.transform.TryGetComponent<Portafilter>(out Portafilter portafilter))
         {
             _portafilter = null;
-            EndGrind();
+            if(!_done) {
+                EndGrind();
+                _grindHandle.enabled = false;
+                _portafilterSocket.enabled = false;
+            }
         }
     }
     void Update()

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+
 public class CoffeeBrewer : MonoBehaviour
 {
     [SerializeField] private XRSocketInteractor _cupSocket;
@@ -17,10 +18,13 @@ public class CoffeeBrewer : MonoBehaviour
     [SerializeField] private AudioSource _pourSound;
     [SerializeField] private float _fadeSpeed = 0.2f;
     
+    [SerializeField] InfoUI _infoUI;
+
     private bool _hasPortafilter = false;
     private bool _isExtracting;
     private bool _isBrewing;
     private float _extractionStartTime;
+    private bool _done = false;
 
     private XRGrabInteractable _cupInteractable;
 
@@ -91,16 +95,18 @@ public class CoffeeBrewer : MonoBehaviour
 
     public void StopBrewing()
     {
-        if (_isExtracting)
+        if (_isExtracting && !_done)
         {
             _machineSound.Stop();
 
          
+            _done = true;
+ 
             float extractionTime = Time.time - _extractionStartTime;
             float deviationFromTarget = extractionTime - _targetExtractionTime;
             
-            _scoreText.text = $"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s";
-            Logger.LogInfo(_scoreText.text, transform);
+            Logger.LogInfo($"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s", transform);
+            _infoUI.ShowDoneUI();
 
             float scoreAdjustValue = Mathf.InverseLerp(-_maxDeviation, _maxDeviation, deviationFromTarget) * 2 - 1;
             

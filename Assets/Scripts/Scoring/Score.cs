@@ -28,7 +28,9 @@ public class Score : MonoBehaviour
     [SerializeField] private int _targetSippingPoints;
     private int _collectedDrinkingPoints;
 
-    [SerializeField] FinalScoreDisplayer _finalScoreDisplayer;
+    [SerializeField] private FinalScoreDisplayer _finalScoreDisplayer;
+
+    [SerializeField] private TMP_Text _tempScoreText;
 
     void Start()
     {
@@ -42,9 +44,22 @@ public class Score : MonoBehaviour
             Destroy(gameObject);
         }
 
-        _score = Random.Range(-0.6f,0.6f);
+        bool weak = Random.value < 0.5f;
+        if (weak)
+        {
+            _score = Random.Range(-0.7f, -0.25f);
+        }
+        else
+        {
+            _score = Random.Range(0.25f, 0.7f);
+        }
 
         Logger.LogInfo($"Starting Score: {_score}", transform);
+    }
+
+    void Update()
+    {
+        _tempScoreText.text = $"{_score}\n{_collectedDrinkingPoints}/{_targetSippingPoints}\n{_collectedGazePoints}/{_totalGazePoints}\nPhase:{_scoringPhase}";
     }
 
     public void SetScoringPhase(ScoringPhase newScoringPhase)

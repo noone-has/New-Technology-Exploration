@@ -22,6 +22,7 @@ public class Portafilter : MonoBehaviour
     [SerializeField] private InteractionLayerMask _espressoMachineInteractionLayerMask;
     [SerializeField] private GameObject _coffeeObject;
     [SerializeField] private float _tampedScale = 0.7f;
+    [SerializeField] private CoffeeStrenghtUI _coffeeStrenghtUI;
 
     private XRGrabInteractable _grabInteractable;
 
@@ -40,13 +41,14 @@ public class Portafilter : MonoBehaviour
     /// <param name="other">The other Collider involved in this collision.</param>
     void OnTriggerEnter(Collider other)
     {
-        if(other.transform.tag == _tamperTag)
+        if(other.transform.tag == _tamperTag && _filledValue > _tampedScale)
         {
             Transform tamper = other.transform;
             float angle = Quaternion.Angle(tamper.rotation, transform.rotation);
             Logger.LogDebug(angle.ToString());
             SetFilledValue(_tampedScale);
             EnableEspressoInteraction();
+            tamper.parent.GetComponent<InfoUI>().ShowDoneUI();
         }
     }
 
@@ -74,5 +76,10 @@ public class Portafilter : MonoBehaviour
     public void EnableEspressoInteraction()
     {
         _grabInteractable.interactionLayers = _espressoMachineInteractionLayerMask;
+    }
+
+    public void ShowStrenghtUI()
+    {
+        _coffeeStrenghtUI.ShowStrenghtFor(5f);
     }
 }
