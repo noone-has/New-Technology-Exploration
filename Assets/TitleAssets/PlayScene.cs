@@ -7,6 +7,6 @@ public class PlayScene : MonoBehaviour
 {
     public void PlayGame()
     {
-        SceneManager.LoadSceneAsync("TestNChill");
+        SceneManager.LoadSceneAsync("Game");
     }
 }
