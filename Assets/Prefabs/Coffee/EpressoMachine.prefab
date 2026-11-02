@@ -85,13 +85,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoffeeBrewer
   _cupSocket: {fileID: 3934385025175662886}
   _targetExtractionTime: 25
-  _coffeeFillSpeed: 0.058
-  _scoreText: {fileID: 0}
-  _maxDeviation: 7.5
+  _coffeeFillSpeed: 0.063
+  _maxDeviation: 10
   _machineSound: {fileID: 3960258710262419797}
   _pourSound: {fileID: 8021866270293256426}
   _fadeSpeed: 0.2
   _infoUI: {fileID: 858678650886603354}
+  _coffeeStrenghtUI: {fileID: 7924976099997395142}
 --- !u!82 &8021866270293256426
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1165,6 +1165,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8774544677139535115}
   - component: {fileID: 3998158433311226888}
+  - component: {fileID: 6452552763614608785}
   m_Layer: 0
   m_Name: Lever
   m_TagString: Untagged
@@ -1224,10 +1225,34 @@ MonoBehaviour:
       m_Calls: []
   m_HoverEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6452552763614608785}
+        m_TargetAssemblyTypeName: Outline, Assembly-CSharp
+        m_MethodName: set_OutlineWidth
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 4
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_HoverExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6452552763614608785}
+        m_TargetAssemblyTypeName: Outline, Assembly-CSharp
+        m_MethodName: set_OutlineWidth
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstSelectEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -1273,7 +1298,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6760420024888522806}
         m_TargetAssemblyTypeName: CoffeeBrewer, Assembly-CSharp
-        m_MethodName: StartBrewing
+        m_MethodName: StartExtracting
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1288,7 +1313,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6760420024888522806}
         m_TargetAssemblyTypeName: CoffeeBrewer, Assembly-CSharp
-        m_MethodName: StopBrewing
+        m_MethodName: StopExtracting
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1298,6 +1323,24 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6452552763614608785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5717867363790229784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0.19215687, g: 0.24313726, b: 1, a: 1}
+  outlineWidth: 0
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &6163158876184974315
 GameObject:
   m_ObjectHideFlags: 0
@@ -1324,14 +1367,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6163158876184974315}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.511, z: -0.253}
+  m_LocalRotation: {x: -0.7071065, y: -0, z: -0, w: 0.7071071}
+  m_LocalPosition: {x: 0, y: -0.409, z: -0.205}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5449684348539249772}
   m_Father: {fileID: 3057989122913902392}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!114 &3934385025175662886
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1596,6 +1639,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8372805287803703469}
+  - {fileID: 4155654124904718682}
   m_Father: {fileID: 3057989122913902392}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1697,6 +1741,135 @@ Transform:
   m_Children: []
   m_Father: {fileID: 503845352890447478}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1529480383155916821
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 267989112504772607}
+    m_Modifications:
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5.662357
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5.662357
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5.662357
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 331
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4917779164447724001, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8521366019978263679, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+      propertyPath: m_Name
+      value: CoffeeStrenghtUI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+--- !u!224 &4155654124904718682 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3211654939008495951, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+  m_PrefabInstance: {fileID: 1529480383155916821}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7924976099997395142 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8701769803874040019, guid: fc81ccf7ed064f547aa40323640fb231, type: 3}
+  m_PrefabInstance: {fileID: 1529480383155916821}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b59ec60b510b44d4f9bcda554438f2ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &6156669355315890346
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class DrinkingScorer : MonoBehaviour
@@ -8,6 +10,9 @@ public class DrinkingScorer : MonoBehaviour
     [SerializeField] private float _sipTimeout = 1.5f;
     [SerializeField] private float _minimumSipTime = 2f;
     [SerializeField] private AudioSource _drinkingAudio;
+
+    [SerializeField] private float minDistance;
+    [SerializeField] private float maxDistance;
 
     private CoffeeLiquid _coffeeLiquid;
 
@@ -58,14 +63,11 @@ public class DrinkingScorer : MonoBehaviour
                 _isSipBeingStopped = true;
                 _sipStopTimeStamp = Time.time;
             }
-            else
+            else if(Time.time - _sipStopTimeStamp > _sipTimeout) //coffee has stopped draining for long enough that it counts as a stopped sip.
             {
-                if(Time.time - _sipStopTimeStamp > _sipTimeout) //coffee has stopped draining for long enough that it counts as a stopped sip.
-                {
-                    //Logger.LogInfo("Sip stopped.", transform);
-                    _isSipBeingStopped = false;
-                    SipCompleted();
-                }
+                //Logger.LogInfo("Sip stopped.", transform);
+                _isSipBeingStopped = false;
+                SipCompleted();
             }
         }
     }
@@ -77,8 +79,38 @@ public class DrinkingScorer : MonoBehaviour
         Logger.LogInfo($"Sipped for {sipTime}s.", transform);
         if(sipTime > _minimumSipTime && Score.instance.ScoringPhase == ScoringPhase.Drinking)
         {
-            Score.instance.AddSippingPoints();
+            Score.instance.AddSippingPoints(GetPointsMultiplier());
         }
+    }
+
+    float GetDistanceFromTransforms(List<Transform> transforms)
+    {
+        float closestDistance = float.MaxValue;
+        
+        foreach(Transform t in transforms)
+        {
+            float dist = Vector3.Distance(transform.position, t.transform.position); //get distance between this and the transform
+            if(dist < closestDistance)
+            {
+                closestDistance = dist;
+            }
+        }
+        Logger.LogDebug(closestDistance.ToString());
+        return closestDistance;
+    }
+
+    float GetPointsMultiplier()
+    {
+        List<Transform> transforms = Score.instance.PointBonusTransforms;
+        foreach(XRGazeInterest interest in Score.instance.GazeInterests)
+        {
+            transforms.Add(interest.transform);
+        }
+
+        float dist = GetDistanceFromTransforms(transforms);
+
+        //return a number from 0-1 representing the distance from the point boosters.
+        return Mathf.InverseLerp(maxDistance, minDistance, dist);
     }
 
     /// <summary>

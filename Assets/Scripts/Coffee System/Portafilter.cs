@@ -22,9 +22,6 @@ public class Portafilter : MonoBehaviour
     [SerializeField] private InteractionLayerMask _espressoMachineInteractionLayerMask;
     [SerializeField] private GameObject _coffeeObject;
     [SerializeField] private float _tampedScale = 0.7f;
-
-    [SerializeField] private CoffeeStrenghtUI _coffeeStrenghtUI;
-    public CoffeeStrenghtUI CoffeeStrenghtUI => _coffeeStrenghtUI;
         
     private XRGrabInteractable _grabInteractable;
 
@@ -78,10 +75,5 @@ public class Portafilter : MonoBehaviour
     public void EnableEspressoInteraction()
     {
         _grabInteractable.interactionLayers = _espressoMachineInteractionLayerMask;
-    }
-
-    public void ShowStrenghtUI()
-    {
-        _coffeeStrenghtUI.ShowStrenghtFor(5f);
     }
 }

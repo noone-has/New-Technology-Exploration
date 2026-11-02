@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -21,12 +23,19 @@ public class Score : MonoBehaviour
 
     [SerializeField] private int _stationsAmount = 2;
 
+    private List<XRGazeInterest> _gazeInterests = new();
+    public List<XRGazeInterest> GazeInterests => _gazeInterests;
+
+    [SerializeField] private List<Transform> _pointBonusTransforms;
+    public List<Transform> PointBonusTransforms => _pointBonusTransforms;
+
     private int _totalGazePoints;
     private int _collectedGazePoints;
+    [SerializeField] private Color _gazeInterestColor;
 
-    [SerializeField] private int _sipPoints;
-    [SerializeField] private int _targetSippingPoints;
-    private int _collectedDrinkingPoints;
+    [SerializeField] private float _maxSipPoints = 25;
+    [SerializeField] private float _targetSippingPoints = 100;
+    private float _collectedDrinkingPoints;
 
     [SerializeField] private FinalScoreDisplayer _finalScoreDisplayer;
 
@@ -66,6 +75,18 @@ public class Score : MonoBehaviour
     {
         _scoringPhase = newScoringPhase;
         Logger.LogInfo($"Scoring Phase is now: {_scoringPhase}", transform);
+        if(newScoringPhase == ScoringPhase.Drinking)
+        {
+            SetInterestOutlines(4f);
+        }
+    }
+
+    void SetInterestOutlines(float width)
+    {
+        foreach(XRGazeInterest gazeInterest in _gazeInterests)
+        {
+            gazeInterest.SetOutline(width, _gazeInterestColor);
+        }
     }
 
     /// <summary>
@@ -86,6 +107,7 @@ public class Score : MonoBehaviour
     public void RegisterGazeInterest(XRGazeInterest gazeInterest)
     {
         _totalGazePoints += gazeInterest.Value;
+        _gazeInterests.Add(gazeInterest);
     }
 
     public void CollectedGazeInterest(XRGazeInterest gazeInterest)
@@ -95,10 +117,11 @@ public class Score : MonoBehaviour
         Logger.LogInfo($"Current Gaze Scoring: {(float)_collectedGazePoints/(float)_totalGazePoints}", transform);
     }
 
-    public void AddSippingPoints()
+    public void AddSippingPoints(float multiplier)
     {
-        _collectedDrinkingPoints += _sipPoints;
-        Logger.LogInfo($"Drinking points added: {_sipPoints}. Total is now {_collectedDrinkingPoints}.", transform);
+        float points = _maxSipPoints * multiplier;
+        _collectedDrinkingPoints += points;
+        Logger.LogInfo($"Drinking points added: {points}. Total is now {_collectedDrinkingPoints}.", transform);
     }
 
     public void EndGameAndDisplayScore()

@@ -19,6 +19,8 @@ public class XRGazeInterest : XRBaseInteractable
 
     private Score _score;
 
+    private Outline[] _outlines;
+
     public int Value => _value;
 
     protected override void Awake()
@@ -29,6 +31,9 @@ public class XRGazeInterest : XRBaseInteractable
 
     void Start()
     {
+        _outlines = GetComponentsInChildren<Outline>();
+        SetOutline(0f, Color.white);
+
         _score = FindFirstObjectByType<Score>();
         if(_score == null)
         {
@@ -49,6 +54,17 @@ public class XRGazeInterest : XRBaseInteractable
             OnCollected();
         }
     }
+
+    public void SetOutline(float width, Color color)
+    {
+        foreach(Outline outline in _outlines)
+        {
+            outline.OutlineWidth = width;
+            outline.OutlineColor = color;
+            outline.OutlineMode = Outline.Mode.OutlineAll;   
+        }
+    }
+
     protected override void OnHoverEntered(HoverEnterEventArgs args)
     {
         base.OnHoverEntered(args);
@@ -78,6 +94,7 @@ public class XRGazeInterest : XRBaseInteractable
     {
         _isCollected = true;
         _score.CollectedGazeInterest(this);
+        SetOutline(0f, Color.white);
         OnInterestCollected?.Invoke();
     }
 }

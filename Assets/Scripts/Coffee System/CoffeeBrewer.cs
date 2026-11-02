@@ -10,7 +10,6 @@ public class CoffeeBrewer : MonoBehaviour
     [SerializeField] private XRSocketInteractor _cupSocket;
     [SerializeField] private float _targetExtractionTime = 25f;
     [SerializeField] private float _coffeeFillSpeed;
-    [SerializeField] private TMP_Text _scoreText;
 
     [Tooltip("Deviation in extraction time (s) that maximum strenght/weakness to be applied to the Score.")]
     [SerializeField] private float _maxDeviation = 7.5f;
@@ -19,14 +18,16 @@ public class CoffeeBrewer : MonoBehaviour
     [SerializeField] private float _fadeSpeed = 0.2f;
     
     [SerializeField] InfoUI _infoUI;
+    [SerializeField] CoffeeStrenghtUI _coffeeStrenghtUI;
 
     private bool _hasPortafilter = false;
     private bool _isExtracting;
-    private bool _isBrewing;
+    private bool _isPouring;
     private float _extractionStartTime;
     private bool _done = false;
+    private bool _doneExtracting;
 
-    private CoffeeLiquid _coffeeLiquid;
+    private Liquid _coffeeLiquid;
 
     private XRGrabInteractable _cupInteractable;
 
@@ -52,7 +53,7 @@ public class CoffeeBrewer : MonoBehaviour
                 _machineSound.volume, 0.1f, _fadeSpeed * Time.deltaTime);
         }
 
-        if (_isBrewing && _cupInteractable != null)
+        if (_isPouring && _cupInteractable != null)
         {
             _coffeeLiquid.EditSurfaceY(1 / _targetExtractionTime * _coffeeFillSpeed * Time.deltaTime);
         }
@@ -61,30 +62,43 @@ public class CoffeeBrewer : MonoBehaviour
     public void SetHasPortafilter(bool enable)
     {
         _hasPortafilter = enable;
+        if(enable == true)
+        {
+            _coffeeStrenghtUI.ShowAndHideStrenght();
+        }
     }
 
     private void OnCupPlaced(SelectEnterEventArgs args)
     {
         _cupInteractable = args.interactableObject.transform.GetComponent<XRGrabInteractable>();
         _coffeeLiquid = _cupInteractable.GetComponent<CoffeeLiquid>();
+
+        if(_doneExtracting && !_isPouring)
+        {
+            _isPouring = true;
+        }
     }
 
     private void OnCupRemoved(SelectExitEventArgs args)
     {
         _cupInteractable = null;
 
-        _isExtracting = false;
-        _isBrewing = false;
+        if(!_isPouring) return;
+
+        _isPouring = false;
 
         _machineSound.Stop();
         _pourSound.Stop();
 
-        _coffeeLiquid.CoffeeStrenghtUI.ShowAndHideStrenght();
+        if(_doneExtracting){
+            _infoUI.ShowDoneUI();
+            Score.instance.SetScoringPhase(ScoringPhase.Drinking);
+        }
     }
 
-    public void StartBrewing()
+    public void StartExtracting()
     {
-        if (_cupInteractable != null && _hasPortafilter && !_isExtracting && !_isBrewing)
+        if (_hasPortafilter && !_isExtracting && !_isPouring && !_done)
         {
             _isExtracting = true;
 
@@ -97,12 +111,11 @@ public class CoffeeBrewer : MonoBehaviour
         }
     }
 
-    public void StopBrewing()
+    public void StopExtracting()
     {
         if (_isExtracting && !_done)
         {
             _machineSound.Stop();
-
          
             _done = true;
  
@@ -110,14 +123,18 @@ public class CoffeeBrewer : MonoBehaviour
             float deviationFromTarget = extractionTime - _targetExtractionTime;
             
             Logger.LogInfo($"Target: {_targetExtractionTime}s, Time: {extractionTime}s\nDeviation: {deviationFromTarget}s", transform);
-            _infoUI.ShowDoneUI();
 
             float scoreAdjustValue = Mathf.InverseLerp(-_maxDeviation, _maxDeviation, deviationFromTarget) * 2 - 1;
             
             Score.instance.AdjustScoreValue(scoreAdjustValue);
             Score.instance.isCoffeeDone = true;
             
-            _isBrewing = true;
+            _doneExtracting = true;
+            _isExtracting = false;
+
+            if(_cupInteractable != null)
+                _isPouring = true;
+
             _pourSound.Play();
         }
     }

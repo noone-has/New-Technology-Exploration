@@ -105,7 +105,6 @@ public class Liquid : MonoBehaviour
 
         if(Score.instance.ScoringPhase == ScoringPhase.Drinking && IsEmpty())
         {
-            print("end game");
             Score.instance.EndGameAndDisplayScore();
         }
     }

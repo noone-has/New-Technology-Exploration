@@ -103,7 +103,6 @@ public class CoffeeGrinder : MonoBehaviour
                 EndGrind();
                 _grindHandle.enabled = false;
                 _portafilterSocket.enabled = false;
-                _portafilter.CoffeeStrenghtUI.ShowAndHideStrenght();
             }
             _portafilter = null;
         }
