@@ -239,7 +239,7 @@ MonoBehaviour:
   _cupBottom: {fileID: 1247267377863218644}
   _liquidTopTransform: {fileID: 8759605405359357948}
   _liquidRenderer: {fileID: 7886344791463474554}
-  _liquidColor: {r: 0.32941177, g: 0.16078432, b: 0, a: 0}
+  _liquidColor: {r: 0.20784314, g: 0.101960786, b: 0, a: 1}
   liquidSurfaceYDelta: 0
 --- !u!54 &1266753876892533269
 Rigidbody:
@@ -464,7 +464,7 @@ Transform:
   m_GameObject: {fileID: 5373270818791944367}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.00879, z: 0}
+  m_LocalPosition: {x: 0, y: -0.00991, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -559,8 +559,8 @@ Transform:
   m_GameObject: {fileID: 6966882590116743908}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0.00025, z: 0}
-  m_LocalScale: {x: 0.98232, y: 0.98232, z: 0.98232}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 0.98867357, y: 0.98867357, z: 0.98867357}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2395551672861168999}

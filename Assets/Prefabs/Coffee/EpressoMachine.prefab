@@ -85,7 +85,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoffeeBrewer
   _cupSocket: {fileID: 3934385025175662886}
   _targetExtractionTime: 25
-  _coffeeFillSpeed: 0.063
+  _coffeeFillSpeed: 0.1
   _maxDeviation: 10
   _machineSound: {fileID: 3960258710262419797}
   _pourSound: {fileID: 8021866270293256426}

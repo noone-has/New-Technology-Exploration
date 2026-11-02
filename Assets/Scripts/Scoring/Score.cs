@@ -68,7 +68,10 @@ public class Score : MonoBehaviour
 
     void Update()
     {
-        _tempScoreText.text = $"{_score}\n{_collectedDrinkingPoints}/{_targetSippingPoints}\n{_collectedGazePoints}/{_totalGazePoints}\nPhase:{_scoringPhase}";
+        if(_tempScoreText != null)
+        {
+            _tempScoreText.text = $"{_score}\n{_collectedDrinkingPoints}/{_targetSippingPoints}\n{_collectedGazePoints}/{_totalGazePoints}\nPhase:{_scoringPhase}";
+        }
     }
 
     public void SetScoringPhase(ScoringPhase newScoringPhase)
