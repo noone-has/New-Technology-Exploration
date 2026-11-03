@@ -5844,6 +5844,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Origin (XR Rig) Custom
       objectReference: {fileID: 0}
+    - target: {fileID: 7399084694792071725, guid: 5b2b625563188f34aac275c91e8ee992, type: 3}
+      propertyPath: m_ReticlePrefab
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
